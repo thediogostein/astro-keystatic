@@ -1,0 +1,49 @@
+---
+title: Deploying to Cloudflare Pages
+description: A step-by-step guide to deploying your Astro blog on Cloudflare Pages with automatic builds and global CDN.
+pubDate: 2025-07-22
+---
+
+Cloudflare Pages is a great platform for hosting Astro sites. It offers **global CDN**, **automatic HTTPS**, and **instant rollbacks**.
+
+## Why Cloudflare Pages?
+
+- **Free tier** with generous limits (500 builds/month)
+- **Global edge network** — your site loads fast everywhere
+- **Git integration** — push to deploy
+- **Pages Functions** for server-side logic with Workers
+
+## Setup Steps
+
+### 1. Push to GitHub
+
+Cloudflare Pages connects directly to your GitHub repository.
+
+### 2. Connect in Dashboard
+
+Go to the Cloudflare dashboard, navigate to **Workers & Pages**, and click **Create application → Pages → Connect to Git**.
+
+### 3. Configure Build
+
+Set your build settings:
+
+- **Build command**: `npm run build`
+- **Build output directory**: `dist`
+- **Framework preset**: Astro
+
+### 4. Deploy
+
+Click **Save and Deploy**. Cloudflare will build and deploy your site to a `.pages.dev` domain.
+
+## Environment Variables
+
+If you use Keystatic in GitHub mode, add these environment variables in the Cloudflare Pages dashboard:
+
+- `KEYSTATIC_GITHUB_CLIENT_ID`
+- `KEYSTATIC_GITHUB_CLIENT_SECRET`
+- `KEYSTATIC_SECRET`
+- `PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`
+- `KEYSTATIC_GITHUB_REPO_OWNER`
+- `KEYSTATIC_GITHUB_REPO_NAME`
+
+That's it! Your blog is now live on Cloudflare's global edge network.

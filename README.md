@@ -1,63 +1,55 @@
-# Astro Starter Kit: Blog
+# Astro Blog with Keystatic CMS
 
-```sh
-npm create astro@latest -- --template blog
+A fast, content-driven blog powered by **Astro** and **Keystatic CMS**, hosted on **Cloudflare Pages**.
+
+## Features
+
+- ⚡ Astro 7 with static site generation
+- ✍️ Keystatic CMS — rich Markdoc editor for non-technical users
+- 🌐 Cloudflare Pages hosting with global CDN
+- 📝 GitHub-backed content: edits commit directly to the repo, auto-redeploy
+- 🔍 SEO-friendly with sitemap, RSS, and Open Graph
+- 🖼️ Hero images with Astro's Image component
+
+## Quick Start
+
+```bash
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Visit `http://localhost:4321` for the blog and `http://localhost:4321/keystatic` for the CMS.
 
-Features:
+## Editing Content
 
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and Open Graph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
+### Local (development)
+Keystatic runs in **local mode** — edits `.mdoc` files directly in `src/content/blog/`. Start the dev server and visit `/keystatic`.
 
-## 🚀 Project Structure
+### Production (deployed)
+Keystatic runs in **GitHub mode** — authenticated users with write access can edit content via the deployed admin at `/keystatic`. Changes commit to the repo and trigger a Cloudflare Pages redeploy.
 
-Inside of your Astro project, you'll see the following folders and files:
+See [DEPLOY.md](./DEPLOY.md) for full deployment instructions.
 
-```text
-├── public/
-├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
+## Commands
+
+| Command             | Action                                     |
+| :------------------ | :----------------------------------------- |
+| `npm install`       | Install dependencies                       |
+| `npm run dev`       | Start dev server at `localhost:4321`       |
+| `npm run build`     | Build production site to `./dist/`         |
+| `npm run preview`   | Preview production build locally           |
+
+## Project Structure
+
 ```
+src/
+├── content/blog/       # Blog posts as .mdoc (Keystatic-managed)
+├── pages/              # Astro routes (index, about, blog)
+├── layouts/            # Page layouts (BlogPost)
+├── components/         # UI components (Header, Footer, etc.)
+└── styles/             # Global CSS
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
-
-## Credit
-
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+keystatic.config.ts     # Keystatic CMS configuration
+astro.config.mjs        # Astro + integrations config
+wrangler.toml           # Cloudflare Pages config
+```

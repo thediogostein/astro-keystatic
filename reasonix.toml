@@ -1,0 +1,2 @@
+[permissions]
+allow = ["Bash=export NVM_DIR=\"$HOME/.nvm\" && [ -s \"$NVM_DIR/nvm.sh\" ] && . \"$NVM_DIR/nvm.sh\" && cd /Users/diogostein/Code/playground/astro-blog-with-cms && npm install @keystatic/core @keystatic/astro react react-dom 2>&1"]
