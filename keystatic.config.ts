@@ -1,14 +1,20 @@
 import { config, fields, collection } from '@keystatic/core';
 
-const isGitHubMode = Boolean(process.env.KEYSTATIC_GITHUB_CLIENT_ID);
+// Safe env access via Vite's import.meta.env (works in both server and browser).
+// On the client, only PUBLIC_ vars are exposed; others resolve to undefined,
+// which correctly keeps the storage in local mode for the admin UI.
+const env = (key: string): string | undefined =>
+  (import.meta as Record<string, any>).env?.[key];
+
+const isGitHubMode = Boolean(env('KEYSTATIC_GITHUB_CLIENT_ID'));
 
 export default config({
   storage: isGitHubMode
     ? {
         kind: 'github',
         repo: {
-          owner: process.env.KEYSTATIC_GITHUB_REPO_OWNER!,
-          name: process.env.KEYSTATIC_GITHUB_REPO_NAME!,
+          owner: env('KEYSTATIC_GITHUB_REPO_OWNER')!,
+          name: env('KEYSTATIC_GITHUB_REPO_NAME')!,
         },
       }
     : { kind: 'local' },

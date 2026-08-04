@@ -6,13 +6,18 @@ import react from '@astrojs/react';
 import markdoc from '@astrojs/markdoc';
 import keystatic from '@keystatic/astro';
 import cloudflare from '@astrojs/cloudflare';
+import node from '@astrojs/node';
 import { defineConfig, fontProviders } from 'astro/config';
+
+const isDev = process.argv.includes('dev');
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://astro-blog-with-cms.pages.dev',
   output: 'static',
-  adapter: cloudflare(),
+  // Use Node.js adapter for local dev (Keystatic needs Node.js APIs).
+  // Use Cloudflare adapter for production builds (optimized for Pages).
+  adapter: isDev ? node({ mode: 'standalone' }) : cloudflare(),
   integrations: [react(), markdoc(), mdx(), sitemap(), keystatic()],
   fonts: [
     {
