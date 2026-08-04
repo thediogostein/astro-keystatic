@@ -5,23 +5,28 @@ import sitemap from '@astrojs/sitemap';
 import react from '@astrojs/react';
 import markdoc from '@astrojs/markdoc';
 import keystatic from '@keystatic/astro';
-import cloudflare from '@astrojs/cloudflare';
-import node from '@astrojs/node';
-import { defineConfig, fontProviders, sessionDrivers } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 
-const isDev = process.argv.includes('dev');
+// Skip Keystatic admin UI in production builds (Cloudflare Pages).
+// The admin is only needed locally for content editing.
+const isProductionBuild = !process.argv.includes('dev');
+if (isProductionBuild) {
+  process.env.SKIP_KEYSTATIC = 'true';
+}
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://astro-keystatic.thediogostein.workers.dev',
+  site: 'https://astro-keystatic.pages.dev',
   output: 'static',
-  // Use filesystem session driver to prevent the Cloudflare adapter
-  // from auto-configuring a KV namespace (which would need a real KV ID).
-  session: { driver: sessionDrivers.memory() },
-  // Use Node.js adapter for local dev (Keystatic needs Node.js APIs).
-  // Use Cloudflare adapter for production builds (Workers).
-  adapter: isDev ? node({ mode: 'standalone' }) : cloudflare(),
-  integrations: [react(), markdoc(), mdx(), sitemap(), keystatic()],
+  integrations: [
+    react(),
+    markdoc(),
+    mdx(),
+    sitemap(),
+    // Keystatic admin only in dev mode (local editing via npm run dev).
+    // Skipped in production builds to avoid requiring an SSR adapter.
+    ...(isProductionBuild ? [] : [keystatic()]),
+  ],
   fonts: [
     {
       provider: fontProviders.local(),

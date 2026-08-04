@@ -1,20 +1,5 @@
-# Cloudflare Workers configuration
-# The @astrojs/cloudflare adapter auto-generates the full wrangler config in dist/server/wrangler.json
-# This file only needs the project name and bindings that the adapter can't auto-detect.
-
-name = "astro-keystatic"
-compatibility_date = "2025-07-01"
-
-# Keystatic GitHub mode environment variables (set via `wrangler secret put`)
-# KEYSTATIC_GITHUB_CLIENT_ID — from GitHub App
-# KEYSTATIC_GITHUB_CLIENT_SECRET — from GitHub App
-# KEYSTATIC_SECRET — generate with: openssl rand -hex 32
-# PUBLIC_KEYSTATIC_GITHUB_APP_SLUG — GitHub App slug
-# KEYSTATIC_GITHUB_REPO_OWNER — your GitHub username (set in adapter via env)
-# KEYSTATIC_GITHUB_REPO_NAME — your repo name (set in adapter via env)
-
-# The adapter will auto-configure:
-# - main entrypoint
-# - static assets directory
-# - KV namespace for sessions
-# - Images binding
+# Cloudflare Pages configuration
+# Build settings are configured in the Cloudflare Pages dashboard:
+#   Framework preset: Astro
+#   Build command: npm run build
+#   Build output directory: dist
