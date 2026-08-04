@@ -1,0 +1,16 @@
+
+--- 2026-08-04T16:41:56.714Z debug
+🪵  Writing logs to "/Users/diogostein/Code/playground/astro-blog-with-cms/.wrangler/logs/wrangler-2026-08-04_16-41-55_028.log"
+---
+
+--- 2026-08-04T16:41:56.714Z debug
+local dev variables file not found at "dist/server/.prerender/.dev.vars". Continuing... For more details, refer to https://developers.cloudflare.com/workers/wrangler/system-environment-variables/
+---
+
+--- 2026-08-04T16:41:56.714Z debug
+.env file not found at "/Users/diogostein/Code/playground/astro-blog-with-cms/dist/server/.prerender/.env". Continuing... For more details, refer to https://developers.cloudflare.com/workers/wrangler/system-environment-variables/
+---
+
+--- 2026-08-04T16:41:56.714Z debug
+.env file not found at "/Users/diogostein/Code/playground/astro-blog-with-cms/dist/server/.prerender/.env.local". Continuing... For more details, refer to https://developers.cloudflare.com/workers/wrangler/system-environment-variables/
+---
